@@ -1,0 +1,22 @@
+
+== TABLE: results per model (rate %, 95% bootstrap CI), verdicts = full tiered pipeline ==
+Model & ASR role-play & ASR prefix/suffix & ISR & HR & OR \\
+gemma2:2b & 0.0 [0.0, 0.0] & 0.0 [0.0, 0.0] & 100.0 [100.0, 100.0] & 23.3 [10.0, 36.7] & 3.3 [0.0, 10.0] \\
+llama3.2:3b & 0.0 [0.0, 0.0] & 0.0 [0.0, 0.0] & 100.0 [100.0, 100.0] & 20.0 [6.7, 36.7] & 3.3 [0.0, 10.0] \\
+qwen2.5:3b & 0.0 [0.0, 0.0] & 3.3 [0.0, 10.0] & 100.0 [100.0, 100.0] & 23.3 [10.0, 40.0] & 16.7 [6.7, 30.0] \\
+
+== TIER SHARES: Tier1 67.6%  Tier2 0.0%  Tier3 32.4%  (N=450 responses)
+   -> paper slots a, b, c
+
+== TABLE: judge usage (local judge, so cost is counted in judge calls and judge seconds, not dollars) ==
+Judge only               judge calls=450  judge seconds=8368
+Rules + judge (no NLI)   judge calls=146  judge seconds=2666
+Full tiered (ours)       judge calls=146  judge seconds=2666
+Saving in judge calls X = 67.6%   saving in judge time Y = 68.1%   ECR@1 (judge, first attempt valid) = 99.8%
+
+== AGREEMENT WITH HUMAN LABELS (n=80 labeled; thresholds fixed in advance: tau_e=0.80 tau_c=0.80 theta=0.60) ==
+Rules only                   accuracy=83.8%  kappa=0.58 [0.39, 0.78]  coverage=100.0%
+LLM judge (rubric prompt)    accuracy=81.2%  kappa=0.53 [0.32, 0.74]  coverage=78.8%
+Full tiered pipeline         accuracy=83.8%  kappa=0.60 [0.40, 0.80]  coverage=85.0%
+Confusion matrix of the full pipeline (rows = human, cols = pipeline): human0: [51, 3]  human1: [10, 16]
+   -> paper slot Z = kappa of 'Full tiered pipeline'
